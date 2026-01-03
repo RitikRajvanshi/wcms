@@ -1,0 +1,20 @@
+.title{
+    font-size: 28px;
+    margin-top: 5px;
+}
+
+.color-picker {
+    width: 36px;          /* Size of the color picker */
+    height: 36px;         /* Size of the color picker */
+    border-radius: 10%;   /* Makes the color input circular */
+    padding: 0;           /* Removes padding */
+    border: none;         /* Removes the default border */
+    cursor: pointer;     /* Makes it clickable */
+    appearance: none;     /* Removes default browser appearance */
+    -webkit-appearance: none; /* Ensures circular input in WebKit browsers */
+    outline: none;            /* Removes focus outline */
+  }
+
+
+  
+  

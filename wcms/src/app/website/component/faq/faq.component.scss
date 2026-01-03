@@ -1,0 +1,60 @@
+
+.feature {
+    width: 100%;
+    padding: 50px 0 50px;
+    background-color: #fff;
+  }
+  .feature .heading {
+    text-align: center;
+    width: 100%;
+    padding: 20px 0 20px;
+  }
+  .feature .heading h2 {
+    font-size: 40px;
+    line-height: 1.225;
+    margin-top: 23px;
+    font-weight: 700;
+    margin-bottom: 0;
+  }
+  .feature .heading h2 span {
+    color: #0f1977;
+  }
+  .feature .heading h6 {
+    color: rgba(0, 0, 0, 0.5);
+    font-weight: 500;
+    font-size: 18px;
+    padding: 8px 0 8px;
+  }
+  .feature .separator {
+    // width: 50px;
+    // height: 2px;
+    // margin-bottom: 50px;
+    // background-color: #555555;
+    // display: inline-block;
+    content: "";
+    width: 15%;
+    position: relative;
+    height: 4px;
+    border-radius: 1px;
+    background: #0f1977;
+    margin: auto;
+    margin-bottom: 20px;
+  }
+  // FAQ STARTS HERE 
+.accordion-button:not(.collapsed),
+.accordion-button:focus {
+  outline: none;
+  border-color: transparent;
+  box-shadow: none;
+  background-color: transparent;
+}
+.accordion-button::after {
+  width: 11px;
+  height: 11px;
+  border-radius: 100%;
+  background-color: var(--bs-danger);
+  background-image: none !important;
+}
+.accordion-button.collapsed::after {
+  background-color: var(--bs-gray-300);
+}

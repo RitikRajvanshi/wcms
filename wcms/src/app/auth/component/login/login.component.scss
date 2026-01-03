@@ -1,0 +1,12 @@
+.login-box{
+    margin-top: 40%;
+}
+
+.background {
+    background-image: url('../../../../assets/images/76180.jpg');
+    background-size: cover; /* Ensures the image covers the entire element */
+    background-position: center; /* Centers the image */
+    height: 100vh; /* Use viewport height for full-screen effect */
+    width: 100%; /* Full width */
+    position: relative; /* Optional: helps with positioning child elements */
+}

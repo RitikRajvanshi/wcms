@@ -1,0 +1,128 @@
+<div class="feature-header justify-content-between align-items-center">
+  <div class="start">
+    <div class="page-title">
+      <mat-icon>add</mat-icon>
+      <h2>Add Component Details</h2>
+    </div>
+  </div>
+
+
+
+  <div>
+    <a class="w-100" mat-raised-button color="primary" (click)="gotoView()"><mat-icon>add</mat-icon>
+      View Component</a>
+  </div>
+</div>
+
+
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-5">
+      <form class="bg-white shadow-sm px-3 py-3" [formGroup]="addcomponentForm" (submit)="uplodimage()">
+        <div class="mb-3">
+          <label for="" class="form-label">Select Component <span class="text-danger">*</span></label>
+          <select name="" id="" class="form-control" formControlName="component_id"
+            [(ngModel)]="addcomponentdetailsobj.component_id" (change)="selectComponent($event)">
+            <option value="null" selected hidden disabled>Select</option>
+            <option [value]="items.component_id" *ngFor="let items of components">{{items.component_name}}</option>
+          </select>
+
+        </div>
+
+        <div class="mb-3 mt-3">
+          <label for="" class="form-label">Title <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" placeholder="Please enter title" formControlName="title"
+            [(ngModel)]="addcomponentdetailsobj.title" (keydown)="NoSpaceallowedatstart($event)" [maxlength]="100" />
+            <div class="mandatory my-1 text-danger" style="font-style: italic;"
+            *ngIf="addcomponentForm.get('title').hasError('required') && addcomponentForm.get('title').touched">Required</div> 
+        </div>
+
+        <div class="mb-3 mt-3">
+          <label for="" class="form-label">Description <span class="text-danger">*</span></label>
+          <textarea name="" id="" rows="3" class="form-control" placeholder="Please enter description"
+            formControlName="description" [(ngModel)]="addcomponentdetailsobj.description"
+            (keydown)="NoSpaceallowedatstart($event)" [maxlength]="maxLength"></textarea>
+          <span style="font-style:italic">{{maxLength - addcomponentdetailsobj.description.length}} character(s)
+            left.</span>
+
+            <div class="mandatory my-1 text-danger" style="font-style: italic;"
+            *ngIf="addcomponentForm.get('description').hasError('required') && addcomponentForm.get('description').touched">Required</div> 
+        </div>
+
+        <!--  Remove for now by ritik untill first new component not added by from admin -->
+
+        <!-- <div class="mb-3 mt-3 d-flex justify-content-center" *ngIf="addcomponentdetailsobj.component_id"> -->
+        <!-- <button type="button" mat-raised-button color="primary" (click)="addField()" disabled><mat-icon>add</mat-icon> Add
+            Custom Field <span class="text-light" *ngIf="dynamicfieldValidation">*</span></button> -->
+        <!-- </div> -->
+
+        <div class="mb-3 mt-3" *ngIf="haveCustomFields">
+          <label for="dynamicFields" class="form-label">Custom Field <span class="text-danger">*</span></label>
+
+          <div formArrayName="dynamicFields" id="dynamicFields">
+            <div *ngFor="let field of dynamicFields.controls; let i = index" [formGroupName]="i">
+              <div class="d-flex mt-2">
+                <input type="text" formControlName="label" placeholder="Field Label" class="form-control me-3" (keydown)="NoSpaceallowedatstart($event)" />
+
+                <input type="text" formControlName="value" placeholder="Field Value" class="form-control me-3"
+                  (keydown)="NoSpaceallowedatstart($event)"
+                  [ngClass]="{'is-valid':field.get('value').invalid && field.get('value').touched, 'is-invalid': field.get('value').invalid && field.get('value').touched }" />
+
+                <!-- custom field remove for now only able to used it when needed  -->
+
+                <!-- <button type="button" (click)="removeField(i)" mat-icon-button><mat-icon>close</mat-icon></button> -->
+
+                <!-- <div class="mandatory my-1 text-danger" style="font-style:italic"
+                  *ngIf="addcomponentForm.get('component_id').hasError('required') && addcomponentForm.get('component_id').touched">Required</div> -->
+                <!-- Validation Message -->
+
+              </div>
+              <div *ngIf="field.get('value').invalid && field.get('value').touched" class="invalid-feedback d-flex justify-content-end"
+              style="font-style: italic; color: red; display: block; margin-top: 5px;padding-right: 20px;">
+              <!-- Check for specific errors -->
+              <div *ngIf="field.get('value').hasError('required')">Required</div>
+              <div *ngIf="field.get('value').hasError('minlength')">Minimum 5 characters</div>
+            </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="mb-3 mt-3">
+          <label for="" class="form-label">Add Image</label>
+          <input type="file" class="form-control" placeholder="Upload image" accept="image/*" formControlName="image"
+            (change)="selectFile($event)" />
+        </div>
+
+
+
+        <div class="mb-3 mt-3 d-flex justify-content-center">
+          <button mat-raised-button color="primary" [disabled]="addcomponentForm.invalid"><mat-icon>add</mat-icon> Add
+            Item</button>
+        </div>
+
+      </form>
+    </div>
+
+    <div class="col-md-7">
+      <div class="position-relative">
+        <div class="ratio ratio-16x9">
+          <div style="aspect-ratio: 16 / 9; width: 100%; background-color: #6c757d; overflow: hidden;padding:10px">
+            <ng-container *ngIf="imageUrl; else placeholder">
+              <img [src]="imageUrl" class="img-fluid" alt="Image Preview"
+                style="object-fit: contain; width: 100%; height: 100%;">
+            </ng-container>
+            <ng-template #placeholder>
+              <div class="bg-secondary d-flex align-items-center justify-content-center text-white"
+                style="width: 100%; height: 100%;">
+                <span>Image Preview</span>
+              </div>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</div>

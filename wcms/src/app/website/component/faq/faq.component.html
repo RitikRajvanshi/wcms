@@ -1,0 +1,36 @@
+<app-spinner [isLoading]="isLoading"></app-spinner>
+
+<!-- FAQ STARTS HERE  -->
+<div class="feature">
+  <div class="container">
+      <div class="row justify-content-center">
+          <div class="heading">
+              <h2>FAQ</h2>
+              <h6>Intelligent IT for the Modern Enterprise.</h6>
+              <div class="separator"></div>
+          </div>
+
+          <div class="container p-4">
+              <div class="accordion accordion-flush" id="accordionFlushExample">
+                  <div class="accordion-item rounded-3 border-0 shadow mb-2" *ngFor="let faq of faqs; let i = index">
+                      <h2 class="accordion-header">
+                          <button class="accordion-button border-bottom collapsed fw-semibold" type="button" 
+                              [attr.data-bs-toggle]="'collapse'" 
+                              [attr.data-bs-target]="'#flush-collapse' + (i + 1)" 
+                              aria-expanded="false" 
+                              [attr.aria-controls]="'flush-collapse' + (i + 1)">
+                              <b>{{ i + 1 }}. </b> {{ faq.question['value'] }}
+                          </button>
+                      </h2>
+                      <div [attr.id]="'flush-collapse' + (i + 1)" class="accordion-collapse collapse" 
+                          data-bs-parent="#accordionFlushExample">
+                          <div class="accordion-body">
+                              <p>{{ faq.answer['value'] }}</p>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>

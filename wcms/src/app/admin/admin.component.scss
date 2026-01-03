@@ -1,0 +1,30 @@
+.mat-sidenav-container {
+  min-height: calc(100vh - 64px);
+  border: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+.mat-sidenav-full {
+  width: 300px;
+  transition: width 0.3s ease;
+}
+
+.mat-sidenav-collapse {
+  width: 55px;
+  transition: width 0.3s ease;
+}
+
+.mat-content-area {
+  width: 100%;
+  margin: 0;
+
+}
+
+.margin-left {
+  margin-left: 70px !important;
+
+}
+
+
+.margin-left-collapse {
+  margin-left: 70px;
+}

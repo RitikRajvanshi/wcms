@@ -1,0 +1,23 @@
+.progress-container {
+    background-color: #f3f3f3;
+    border-radius: 5px;
+    height: 25px;
+    width: 100%; /* Ensure it takes the full width of its container */
+  }
+  
+  .progress-bar {
+    background-color: #4caf50; /* Green color for the progress bar */
+    height: 100%; /* Full height of the container */
+    transition: width 0.4s ease; /* Smooth transition */
+  }
+
+  .is-invalid {
+    border: 1px solid red;  /* Red border for invalid fields */
+  }
+  
+  .invalid-feedback {
+    color: red;  /* Display error messages in red */
+    font-style: italic;
+  }
+  
+  

@@ -1,0 +1,19 @@
+  <!-- <app-slider></app-slider>
+  <app-services></app-services>
+  <app-testimonials></app-testimonials>
+  <app-gallery></app-gallery>
+  <app-client-slider></app-client-slider>
+  <app-news></app-news>
+  <app-faq></app-faq> -->
+
+  <ng-container *ngFor="let component of components">
+    <ng-container *ngIf="component.isactive">
+      <app-slider *ngIf="component.component_name === 'Main Slider'"></app-slider>
+      <app-testimonials *ngIf="component.component_name === 'Testimonials'"></app-testimonials>
+      <app-services *ngIf="component.component_name === 'Services'"></app-services>
+      <app-gallery *ngIf="component.component_name === 'Gallery'"></app-gallery>
+      <app-client-slider *ngIf="component.component_name === 'Client Slider'"></app-client-slider>
+      <app-news *ngIf="component.component_name === 'News'"></app-news>
+      <app-faq *ngIf="component.component_name === 'FAQ'"></app-faq>
+    </ng-container>
+  </ng-container>

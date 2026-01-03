@@ -1,0 +1,43 @@
+
+
+  <nav class="navbar navbar-expand-md  fixed-top p-5">
+    <div class="container">
+        <!-- <a class="navbar-brand" href="#">WCMS</a> -->
+        <img style="width: 200px; height: auto; display: block; margin: 10px auto 20px;" src="../../../../assets/images/new-logo-tourism2.png">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="collapsibleNavbar">
+      
+            <ul class="navbar-nav ms-auto my-5">
+              <li *ngFor="let item of navItems" class="nav-item" [ngClass]="{'dropdown': item.subMenus.length > 0}">
+                <a class="nav-link dropdown-toggle" *ngIf="item.subMenus.length > 0 && item.isactive" href="#" id="navbarDropdown{{item.menuid}}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  {{ item.menuname }}
+                </a>
+                <a class="nav-link" *ngIf="item.subMenus.length === 0" [routerLink]="item.link">{{ item.menuname }}</a>
+            
+                <ul class="dropdown-menu" [attr.aria-labelledby]="'navbarDropdown' + item.menuid" *ngIf="item.subMenus.length > 0">
+                  <li *ngFor="let subItem of item.subMenus" [ngClass]="{'dropdown-submenu': subItem.subMenus.length > 0}">
+                    <a class="dropdown-item dropdown-toggle" *ngIf="subItem.subMenus.length > 0" href="#" id="navbarDropdown{{subItem.menuid}}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      {{ subItem.menuname }}
+                    </a>
+                    <a class="dropdown-item" *ngIf="subItem.subMenus.length === 0 && subItem.isactive" [routerLink]="subItem.link">{{ subItem.menuname }}</a>
+            
+                    <ul class="dropdown-menu" [attr.aria-labelledby]="'navbarDropdown' + subItem.menuid" *ngIf="subItem.subMenus.length > 0">
+                      <li *ngFor="let subSubItem of subItem.subMenus">
+                        <a class="dropdown-item" [routerLink]="subSubItem.link"  *ngIf="subSubItem.isactive">{{ subSubItem.menuname }}</a>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+            
+            </div>
+
+
+ 
+  </div>
+  </nav>
+

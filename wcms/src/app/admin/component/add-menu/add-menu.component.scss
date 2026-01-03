@@ -1,0 +1,108 @@
+body {
+    background-color: #f0f4f8;    
+}
+
+.form-container {
+    max-width: 1000px;
+    padding: 30px;
+    border-radius: 15px;
+    background-color: #ffffff;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    min-height: 650px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin: 0 auto; /* Center the form horizontally */
+}
+
+h2 {
+    color: #2c3e50;
+    font-weight: bold;
+}
+
+label {
+    font-weight: bold;
+    color: #34495e;
+}
+
+input, select {
+    border-radius: 5px;
+    border: 1px solid #ced4da;
+    padding: 10px;
+    font-size: 16px;
+    box-shadow: none;
+    transition: all 0.3s ease;
+}
+
+input:focus, select:focus {
+    border-color: #3498db;
+    outline: none;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+}
+
+.form-check-input {
+    margin-left: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+.form-row {
+    margin-bottom: 1rem;
+}
+
+button {
+    background-color: #3498db;
+    border: none;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #2980b9;
+}
+
+button:active {
+    background-color: #1e6f95;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .form-container {
+        padding: 20px;
+    }
+
+    .form-group, .form-row {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .form-check {
+        margin-top: 10px;
+    }
+}
+
+select {
+    border-radius: 5px;
+    border: 1px solid #ced4da;
+    padding: 10px;
+    font-size: 16px;
+    box-shadow: none;
+    transition: all 0.3s ease;
+    height: auto; /* Ensure the height auto-adjusts */
+    appearance: none; /* Remove the default arrow in some browsers */
+}
+
+select:focus {
+    border-color: #3498db;
+    outline: none;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+}
+
+option {
+    padding: 10px;
+}
+

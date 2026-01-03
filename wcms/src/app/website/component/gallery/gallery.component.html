@@ -1,0 +1,133 @@
+<app-spinner [isLoading]="isLoading"></app-spinner>
+
+<div class="feature">
+  <div  class="feature-container">
+      <div class="row justify-content-center">
+          <div class="heading">
+              <h2>Gallery</h2>
+              <h6>Framing the Future with Impactful Solutions.</h6>
+              <div class="separator"></div>
+          </div>
+
+          <!-- <div class="row">
+              <div class="col-lg-4 mb-3 mb-lg-0 hover-box" *ngFor="let item of galleryItems">
+                  <div class="hover hover-1 text-white rounded">
+                    <a > <img [src]="item.image" alt="{{ item.title }}"></a>
+                      <div class="hover-overlay"></div>
+                      <div class="hover-1-content px-5 py-4">
+                          <h3 class="hover-1-title text-uppercase font-weight-bold mb-0">
+                              <span class="font-weight-light">{{ item.title }}</span>
+                          </h3>
+                          <p class="hover-1-description font-weight-light mb-0">{{ item.description }}</p>
+                      </div>
+                  </div>
+              </div>
+          </div> -->
+          <!-- <button (click)="prev()">Prev</button> -->
+
+          <!-- <button (click)="prev()"><</button> <button (click)="next()">></button> -->
+          <!-- <div class="gallery-container">
+            <button class="slider-button" id="prev-button" (click)="prev()">&lt;</button>
+            <button class="slider-button" id="next-button" (click)="next()">&gt;</button>
+          <div class="container-gallery"> -->
+
+            <div class="carousel-gallery p-4 m-auto">
+                <!-- <button class="slider-button" id="prev-button" (click)="prev()">&lt;</button>
+                <button class="slider-button" id="next-button" (click)="next()">&gt;</button> -->
+              <ng-container *ngFor="let item of galleryItems; let i = index">
+                <img
+                  class="item"
+                  [src]="item.image" alt="{{ item.title }}"
+                  *ngIf="i >= startIndex && i < startIndex + 10"
+                />
+              </ng-container>
+            </div>
+          
+          </div>
+          </div>
+      </div>
+  <!-- </div>
+</div> -->
+
+
+<!-- new code -->
+
+<!-- <div class="container-gallery">
+    <div class="carousel-gallery " style="background-color: #fff;" >
+      <img
+        class="item"
+        src="../../../../assets/images/gallery-images/image-1.jpg"
+        alt=""
+      />
+      <img
+        class="item"
+        src="../../../../assets/images/gallery-images/image-2.jpg"
+        alt=""
+      />
+      <img
+        class="item"
+        src="../../../../assets/images/gallery-images/image-3.jpg"
+        alt=""
+      />
+     
+      <img
+        class="item"
+        src="../../../../assets/images/gallery-images/image-5.jpg"
+        alt=""
+      />
+      <img
+        class="item"
+        src="../../../../assets/images/gallery-images/image-5.jpg"
+        alt=""
+      />
+      
+    </div>
+    
+   
+  </div>
+  <div class="container-gallery">
+    <div class="carousel-gallery" style="background-color: #fff;">
+      <img
+        class="item"
+        src="../../../../assets/images/gallery-images/image-6.jpg"
+        alt=""
+      />
+      <img
+        class="item"
+        src="../../../../assets/images/gallery-images/image-7.jpg"
+        alt=""
+      />
+      <img
+        class="item"
+        src="../../../../assets/images/gallery-images/image-8.jpg"
+        alt=""
+      />
+      <img
+        class="item"
+        src="../../../../assets/images/gallery-images/image-10.jpg"
+        alt=""
+      />
+      <img
+        class="item"
+        src="../../../../assets/images/gallery-images/image-9.jpg"
+        alt=""
+      />
+    </div>
+   
+  </div>  -->
+
+  <!-- <div class="container-gallery">
+    <div class="carousel-gallery" style="background-color: #fff;">
+      <ng-container *ngFor="let image of images; let i = index">
+        <img
+          class="item"
+          [src]="image.src"
+          alt=""
+          *ngIf="i >= startIndex && i < startIndex + 5"
+        />
+      </ng-container>
+    </div>
+    <button (click)="prev()">Prev</button>
+    <button (click)="next()">Next</button>
+  </div> -->
+  

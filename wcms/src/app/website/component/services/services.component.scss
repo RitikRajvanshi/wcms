@@ -1,0 +1,210 @@
+.feature {
+  width: 100%;
+  padding: 50px 0 50px;
+}
+.feature .heading {
+  text-align: center;
+  width: 100%;
+  padding: 20px 0 20px;
+}
+.feature .heading h2 {
+  font-size: 40px;
+  line-height: 1.225;
+  margin-top: 23px;
+  font-weight: 700;
+  margin-bottom: 0;
+}
+.feature .heading h2 span {
+  color: #0f1977;
+}
+.feature .heading h6 {
+  color: rgba(0, 0, 0, 0.5);
+  font-weight: 500;
+  font-size: 18px;
+  padding: 8px 0 8px;
+}
+.feature .separator {
+  content: "";
+  width: 15%;
+  position: relative;
+  height: 4px;
+  border-radius: 1px;
+  background: #0f1977;
+  margin: auto;
+  margin-bottom: 20px;
+}
+.feature-main {
+  width: 100%;
+  border-bottom: 2px solid transparent;
+  background-color: #f9f9f9;
+  padding-bottom: 20px;
+  height:450px;
+}
+.cover:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  box-shadow: 0px 0px 0px 250px rgba(0, 0, 0, 0.65) inset;
+  -webkit-transition: 0.7s ease 0s;
+  -moz-transition: 0.7s ease 0s;
+  -o-transition: 0.7s ease 0s;
+  -ms-transition: 0.7s ease 0s;
+  transition: 0.7s ease 0s;
+}
+.feature-main:hover .cover:before {
+  box-shadow: none;
+}
+.feature .feature-box {
+  width: 100%;
+  height: auto;
+  position: relative;
+}
+.feature .feature-box img {
+  width: 100%;
+  object-fit: cover; /* Cover the area without distorting the image */
+  height: 200px;
+}
+.feature .feature-head {
+  text-align: center;
+  padding: 10px 15px;
+  border-top: none;
+}
+.feature .feature-head h3 {
+  font-size: 22px;
+  color: #0f1977;
+  font-weight: 600;
+}
+.feature .feature-head p {
+  color: #444343;
+  line-height: 1.5;
+  font-size: 16px;
+  margin: 20px 0 20px;
+}
+.feature .feature-head a {
+  color: #fff;
+  background-color: #0f1977;
+  font-size: 14px;
+  padding: 10px 20px;
+  font-weight: 400;
+  border-radius: 1px;
+  border: 1px solid #0f1977;
+  text-decoration: none;
+  display: inline-block;
+  -webkit-transition: 0.5s ease 0s;
+  -moz-transition: 0.5s ease 0s;
+  -ms-transition: 0.5s ease 0s;
+  -o-transition: 0.5s ease 0s;
+  transition: 0.5s ease 0s;
+}
+.feature .feature-head i {
+  margin-left: 5px;
+}
+.feature-main:hover {
+  border-bottom: 2px solid #da600a;
+}
+.feature-main:hover .feature-head a {
+  background-color: #da600a;
+  border: 1px solid #da600a;
+  -webkit-transition: 0.7s ease 0s;
+  -moz-transition: 0.7s ease 0s;
+  -o-transition: 0.7s ease 0s;
+  -ms-transition: 0.7s ease 0s;
+  transition: 0.7s ease 0s;
+  color: #fff;
+  text-decoration: none;
+}
+.feature-main:hover .feature-head h3 {
+  -webkit-transition: 0.7s ease 0s;
+    -moz-transition: 0.7s ease 0s;
+    -o-transition: 0.7s ease 0s;
+    -ms-transition: 0.7s ease 0s;
+    transition: 0.7s ease 0s;
+  color: #da600a;
+
+}
+@media all and (max-width: 767px) {
+  .feature-main {
+    margin-bottom: 15px;
+  }
+}
+
+
+
+//Slider CSS
+
+.carousel {
+  position: relative; /* Ensure the carousel is the positioning reference */
+}
+
+
+.carousel-control-prev, .carousel-control-next {
+	width: 30px;
+	height: 30px;
+  text-shadow: none;
+	top: -60px;
+    text-decoration: none;
+}
+.carousel-control-prev i, .carousel-control-next i {
+	font-size: 16px;
+}
+.carousel-control-prev {
+	left: auto;
+	right: 40px;
+	background-color: #0f1977;
+
+}
+.carousel-control-prev:hover {
+	
+	background-color: #da600a;
+	-webkit-transition: 0.7s ease 0s;
+    -moz-transition: 0.7s ease 0s;
+    -o-transition: 0.7s ease 0s;
+    -ms-transition: 0.7s ease 0s;
+    transition: 0.7s ease 0s;
+
+}
+.carousel-control-next:hover {
+    background-color: #da600a;
+	-webkit-transition: 0.7s ease 0s;
+    -moz-transition: 0.7s ease 0s;
+    -o-transition: 0.7s ease 0s;
+    -ms-transition: 0.7s ease 0s;
+    transition: 0.7s ease 0s;
+	
+}
+.carousel-control-next {
+    background-color: #0f1977;
+	left: auto;
+}
+
+.carousel-indicators {
+	bottom: -80px;
+}
+.carousel-indicators li, .carousel-indicators li.active {
+	width: 17px;
+    height: 17px;
+	border-radius: 0;
+	margin: 1px 5px;
+  	box-sizing: border-box;
+}
+.carousel-indicators li {	
+    background: #e2e2e2;
+    border: 4px solid #fff;
+    list-style: none;
+}
+.carousel-indicators li.active {
+	color: #fff;
+    background: #da600a;
+    border: 5px double;    
+}
+.star-rating li {
+	padding: 0 2px;
+}
+.star-rating i {
+	font-size: 14px;
+	// color: #ffdc12;
+	color: #f7c00b;
+}

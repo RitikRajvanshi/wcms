@@ -1,0 +1,49 @@
+
+
+
+<div class="container-fluid background">
+    <div class="row">
+        <div class="col-md-4 offset-md-4">
+           <form class="shadow p-4 mb-4 bg-white login-box border shadow p-3 mb-5 bg-white rounded" [formGroup]="loginForm" (ngSubmit)="login(loginForm.value)">
+
+            <div class="mb-3 mt-3">
+                <div class="text-center">
+                    <h2 style="font-size: 25px; font-weight: 600;">Log In</h2>
+                    <mat-divider></mat-divider>
+                </div>
+                </div>
+
+             
+
+              <div class="mb-3 mt-3">
+                <label for="" class="form-label">Username</label>
+                <input type="text" class="form-control" placeholder="Please enter username" formControlName="username" autocomplete />
+                <div class="mandatory my-1 text-danger" style="font-style:italic"
+                *ngIf="loginForm.get('username').hasError('required') && loginForm.get('username').touched">
+                Required</div>
+              </div>
+
+              <div class="mb-3 mt-3">
+                <label for="" class="form-label">Password</label>
+                <input type="password" class="form-control" placeholder="Please enter password" formControlName="userpwd" autocomplete/>
+                <div class="mandatory my-1 text-danger" style="font-style:italic"
+                *ngIf="loginForm.get('userpwd').hasError('required') && loginForm.get('userpwd').touched">
+                Required</div>
+              </div>
+
+
+              <div class="mb-3 mt-3">
+                <button class="w-100"  mat-raised-button color="primary" >Login</button>
+              </div>
+
+              <div class="mb-3 mt-3">
+                  <div class="text-center">
+                
+                    <!-- <a [routerLink]="['/auth/forgot-password']" class="w-100">Forgot Password?</a> -->
+                  </div>
+              </div>
+
+            </form>
+        </div>
+    </div>
+</div>

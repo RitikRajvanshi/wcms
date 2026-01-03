@@ -1,0 +1,58 @@
+
+<app-spinner [isLoading]="isLoading"></app-spinner>
+
+<div class="feature">
+	<div class="container">
+		<div class="row justify-content-center">
+			<div class="heading justify-content-center">
+				<!-- <h2>SERVICES</h2>
+				<h6>Driving Success and Innovation Through Technology.</h6> -->
+				<h2>Explore the places</h2>
+				<h6>Where Destiny Meets</h6>
+				<div class="separator"></div>
+			</div>
+			
+		</div>
+
+
+		<div class="row">
+		   <div class="col-md-12">
+			<div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+				<div class="carousel-inner">
+					<div *ngFor="let item of groupedServices; let i = index" class="carousel-item" [class.active]="i === 0">
+						<div class="container">
+							<div class="row">
+								<div class="col-md-4" *ngFor="let service of item">
+									<div class="feature-main">
+										<div class="feature-box">
+											<img [src]="service.image" class="img-responsive" alt="{{service.title}}">
+											<div class="cover"></div>
+										</div>
+										<div class="feature-head">
+											<h3>{{service.title}}</h3>
+											<p>{{service.description}}</p>
+											<a href="#" class="btn-learn">Learn More<i class="fa fa-angle-double-right"></i></a>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<a class="carousel-control-prev" href="#carouselExample" data-bs-slide="prev">
+					<i class="fa fa-chevron-left"></i>
+				  </a>
+				  <a class="carousel-control-next" href="#carouselExample" data-bs-slide="next">
+					<i class="fa fa-chevron-right"></i>
+				  </a>
+
+
+			</div>
+			
+			
+			
+		   </div>
+		</div>
+	</div>
+</div>

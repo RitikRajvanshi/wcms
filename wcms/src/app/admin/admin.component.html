@@ -1,0 +1,14 @@
+
+
+<div [ngClass]="themeService.themeSignal()">
+    <app-header (menuToggled)="toggle()"></app-header>
+      <mat-sidenav-container class="mat-sidenav-container" autosize>
+        <mat-sidenav #sidenav  mode="side" [opened]="true" [class.mat-sidenav-collapse]="!isExpanded && !isShowing" (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()">
+          <app-sidebar [menu]="menu" [ToggleMenu]="isExpanded" [ShowMenu]="isShowing"  [showTooltip]="showTooltip" ></app-sidebar>
+          </mat-sidenav>
+          <mat-sidenav-content >
+            <router-outlet/>
+          </mat-sidenav-content>
+        </mat-sidenav-container>
+    </div>
+    

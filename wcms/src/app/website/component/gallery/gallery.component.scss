@@ -1,0 +1,358 @@
+.feature {
+  width: 100%;
+  padding: 50px 0 50px;
+}
+.feature-container{
+  width: 1600px; 
+  margin:auto
+}
+
+.feature .heading {
+  text-align: center;
+  width: 100%;
+  padding: 20px 0 20px;
+}
+.feature .heading h2 {
+  font-size: 40px;
+  line-height: 1.225;
+  margin-top: 23px;
+  font-weight: 700;
+  margin-bottom: 0;
+}
+.feature .heading h2 span {
+  color: #0f1977;
+}
+.feature .heading h6 {
+  color: rgba(0, 0, 0, 0.5);
+  font-weight: 500;
+  font-size: 18px;
+  padding: 8px 0 8px;
+}
+.feature .separator {
+  content: "";
+  width: 15%;
+  position: relative;
+  height: 4px;
+  border-radius: 1px;
+  background: #0f1977;
+  margin: auto;
+  margin-bottom: 20px;
+}
+// gallery css starts here
+.hover {
+  overflow: hidden;
+  position: relative;
+  padding-bottom: 60%;
+  height: 300px;
+}
+.hover-overlay {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  transition: all 0.4s;
+}
+.hover img {
+  width: 100%;
+  object-fit: cover; /* Cover the area without distorting the image */
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: all 0.3s;
+}
+.hover-content {
+  position: relative;
+  z-index: 99;
+}
+/* DEMO 1 ============================== */
+.hover-1 img {
+  width: 105%;
+  position: absolute;
+  top: 0;
+  left: -5%;
+  transition: all 0.3s;
+}
+
+.hover-1-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 99;
+  transition: all 0.4s;
+}
+
+.hover-1 .hover-overlay {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.hover-1-description {
+  transform: translateY(0.5rem);
+  transition: all 0.4s;
+  opacity: 0;
+}
+
+.hover-1:hover .hover-1-content {
+  bottom: 2rem;
+}
+
+.hover-1:hover .hover-1-description {
+  opacity: 1;
+  transform: none;
+}
+
+.hover-1:hover img {
+  left: 0;
+}
+
+.hover-1:hover .hover-overlay {
+  opacity: 0;
+}
+.hover-box:hover{
+  cursor: pointer;
+}
+
+
+
+
+//  New CSS for gallery section 
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+}
+
+.item {
+  width: 20%;
+  margin: 10px;
+}
+
+.item:nth-child(n+6) {
+  margin-top: 20px;
+}
+
+
+
+.carousel-gallery {
+  width: 100%;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  transform-style: preserve-3d;
+  transform: perspective(1000px);
+}
+.carousel-gallery .item {
+  width: 20%;
+  height: 250px;
+  max-width: 300px;
+  /* background-color: white; */
+  margin: 2px;
+  transition: 0.5s;
+  object-fit: cover;
+  filter: brightness(1);
+}
+.carousel-gallery .item:hover {
+  filter: brightness(1);
+  transform: translateZ(170px);
+}
+.carousel-gallery .item:hover + * {
+  filter: brightness(0.6);
+  transform: translateZ(120px) rotateY(25deg);
+}
+.carousel-gallery .item:hover + * + * {
+  filter: brightness(0.4);
+  transform: translateZ(50px) rotateY(15deg);
+}
+.carousel-gallery .item:has(+ *:hover) {
+  filter: brightness(0.6);
+  transform: translateZ(120px) rotateY(-25deg);
+}
+.carousel .item:has(+ * + *:hover) {
+  filter: brightness(0.4);
+  transform: translateZ(50px) rotateY(-15deg);
+} 
+.gallery-container {
+  position: relative; /* Positioning context for buttons */
+  width: 100%;
+}
+
+/* Style the slider buttons */
+.slider-button {
+  background-color: #fff; /* White background for the buttons */
+  padding: 20px; /* Increase padding to make the buttons larger */
+  margin: 0 10px;
+  cursor: pointer; /* Show pointer cursor on hover */
+  font-size: 40px; /* Increase font size for larger text */
+  border-radius: 50%; /* Make buttons round */
+  position: absolute; /* Absolute position within the gallery container */
+  top: 50%; /* Vertically center the buttons */
+  transform: translateY(-50%); /* Adjust for perfect centering */
+  z-index: 100; /* Ensure buttons are above other content */
+  border: none; /* Remove button border */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Optional: Add shadow for better visibility */
+  transition: background-color 0.3s ease, transform 0.3s ease; /* Smooth transitions */
+}
+
+#prev-button {
+  left: 50px; /* Place on the left side */
+}
+
+#next-button {
+  right: 50px; /* Place on the right side */
+}
+
+/* Hover effect for buttons */
+.slider-button:hover {
+  background-color: #f0f0f0; /* Light background color on hover */
+  transform: translateY(-50%) scale(1.1); /* Slight scale effect to make buttons bigger when hovered */
+}
+
+
+/* Gallery carousel container */
+.container-gallery {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  gap: 3rem;
+  flex-flow: column;
+}
+
+/* Content container for images (gallery) */
+.gallery-content {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 5 items per row */
+  gap: 10px; /* Spacing between the images */
+  justify-items: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* Styling for individual image items */
+.item {
+  width: 100%; /* Make the images fill the grid cell */
+  height: 250px;
+  object-fit: cover; /* Ensure images cover the area without distorting */
+  transition: 0.3s ease;
+}
+
+/* Adjust image hover effects */
+.item:hover {
+  transform: scale(1.1); /* Slight zoom on hover */
+  filter: brightness(1.1); /* Brighten image on hover */
+}
+
+/* Add responsive behavior: if there are more than 5 images, they automatically wrap to the next row */
+@media (max-width: 1200px) {
+  .gallery-content {
+      grid-template-columns: repeat(4, 1fr); /* 4 items per row on medium screens */
+  }
+}
+
+@media (max-width: 900px) {
+  .gallery-content {
+      grid-template-columns: repeat(3, 1fr); /* 3 items per row on smaller screens */
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery-content {
+      grid-template-columns: repeat(2, 1fr); /* 2 items per row on small screens */
+  }
+}
+
+/* Gallery section styles */
+.carousel-gallery {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  gap: 10px;
+}
+
+
+//* Ensure the gallery container is flexible and has grid wrapping */
+.carousel-gallery {
+  width: 100%;
+  position: relative;
+  display: block; /* Ensures no flexbox interference */
+}
+
+/* Button Styles */
+.slider-button {
+  background-color: #fff; /* White background for the buttons */
+  padding: 20px;
+  cursor: pointer;
+  font-size: 30px;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  border: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+#prev-button {
+  left: 10px; /* Position the prev button on the left */
+}
+
+#next-button {
+  right: 10px; /* Position the next button on the right */
+}
+
+/* Hover effect for buttons */
+.slider-button:hover {
+  background-color: #f0f0f0;
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* Gallery images container */
+.gallery-content {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* Ensures 5 images per row */
+  gap: 15px; /* Spacing between images */
+  width: 100%;
+}
+
+/* Image item styles */
+.item {
+  width: 100%; /* Make the images fill the grid cell */
+  height: 250px;
+  object-fit: cover; /* Ensure images cover the area without distorting */
+  transition: 0.3s ease;
+}
+
+/* Hover effect on images */
+.item:hover {
+  transform: scale(1.1); /* Slight zoom on hover */
+  filter: brightness(1.1); /* Brighten image on hover */
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .gallery-content {
+      grid-template-columns: repeat(4, 1fr); /* 4 items per row on medium screens */
+  }
+}
+
+@media (max-width: 900px) {
+  .gallery-content {
+      grid-template-columns: repeat(3, 1fr); /* 3 items per row on smaller screens */
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery-content {
+      grid-template-columns: repeat(2, 1fr); /* 2 items per row on small screens */
+  }
+}
+
+
+
+
+
+

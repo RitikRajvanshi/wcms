@@ -1,0 +1,140 @@
+<div class="feature-header justify-content-between align-items-center">
+    <div class="start">
+      <div class="page-title">
+        <mat-icon>add</mat-icon>
+      <h2>Add Menu</h2>
+    </div>
+  </div>
+  </div>
+
+
+
+  <div class="container form-container mt-5">
+    <h2 class="text-center">Add Menu</h2>
+    <form [formGroup]="addForm" (ngSubmit)="onSubmit(addFormdata)" class="d-flex flex-column h-100">
+        <div class="form-group">
+            <label for="parentmenuid">Parent</label>
+            <select id="parentmenuid" class="form-control" formControlName="parentmenuid"
+                [(ngModel)]="addFormdata.parentmenuid">
+                <option value=0 disabled selected hidden>Root</option>
+                <option *ngFor="let item of menuItems" [value]="item.menuid" [selected]="item.menuid">{{ item.menuname }}</option>
+                <!-- <option [value]="item.menuid">{{item.menuname}}</option> -->
+            </select>
+        </div>
+
+        <div class="form-group mt-2">
+            <label for="menuname">Menu Name <sup class="text-danger">*</sup></label>
+            <input type="text" id="menuname" class="form-control" formControlName="menuname"
+                [(ngModel)]="addFormdata.menuname" placeholder="Enter Menu" autocapitalize="none" (keydown)="NoSpaceallowedatstart($event)"/>
+
+                <div class="mandatory my-1 text-danger font-italic"
+                *ngIf="addForm.get('menuname').hasError('required') && addForm.get('menuname').touched">
+                Required</div>
+        </div>
+
+        <!-- <div class="form-group">
+            <div class="form-group">
+                <label for="fileInput">Upload a File</label>
+                <input type="file" id="fileInput" class="form-control-file" formControlName="imageurl"
+                    [(ngModel)]="addFormdata.imageurl" />
+            </div>
+        </div> -->
+
+        <div class="form-row align-items-center">
+            <!-- <div class="form-group col-md-4">
+                <label for="fileInput">Upload a File</label>
+                <input type="text" id="fileInput" class="form-control-file" formControlName="fileInput" />
+            </div> -->
+            <!-- <div class="form-group col-md-4">
+                <label for="dropdown">Panel</label>
+
+                <select id="dropdown" class="form-group form-control" formControlName="panelid"
+                    [(ngModel)]="addFormdata.panelid">
+                    <option value=0 disabled selected>Select</option>
+                    <option value=1>Option 1</option>
+                </select>
+            </div>
+
+            <div class="form-group col-md-8 d-flex align-items-center">
+                <div class="form-check form-check-inline">
+                    <input type="checkbox" class="form-check-input" id="checkbox1" formControlName="showinheader"
+                        (click)="showinheader($event)" [(ngModel)]="addFormdata.showinheader" />
+                    <label class="form-check-label" for="checkbox1">Show in Header</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input type="checkbox" class="form-check-input" id="checkbox2" formControlName="showinnavigation"
+                        (click)="showinnavigation($event)" [(ngModel)]="addFormdata.showinnavigation" />
+                    <label class="form-check-label" for="checkbox2">Show in Navigation</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input type="checkbox" class="form-check-input" id="checkbox3" formControlName="showinfooter"
+                        (click)="showinfooter($event)" [(ngModel)]="addFormdata.showinfooter" />
+                    <label class="form-check-label" for="checkbox3">Show in Footer</label>
+                </div>
+            </div> -->
+        </div>
+      
+
+                <!-- template.html -->
+                <!-- <quill-editor  [text]="text" (onTextChange)="onTextChange($event)"></quill-editor> -->
+                <!-- <quill-editor [text]="text" [options]="options" (onEditorCreated)="onEditorCreated($event)"></quill-editor> -->
+                <!-- <div class="editor-container mb-3">
+                    <label for="shortcontent">Summery Content <sup class="text-danger">*</sup></label>
+                    <div [froalaEditor]="options" [(ngModel)]="addFormdata.shortcontent" formControlName="shortcontent" ></div>
+                  </div> -->
+
+                  <!-- <div class="viewcode p-1">
+                    <i class="fa-code btn btn-danger" aria-hidden="true" (click)="viewSourceCodeofshortcontent()"></i>
+                    <div class="container-fluid mt-3" *ngIf="displaySourceCodeofshortcontent">
+                        <div class="row">
+                          <div class="col-12">
+                            <label for="textareaContent" class="form-label">Source Code</label>
+                      
+                            <textarea type="text" id="textareaContent"  class="form-control" rows="5" [(ngModel)]="addFormdata.shortcontent" [ngModelOptions]=" {standalone: true}"  ></textarea>
+                          </div>
+                        </div>
+                      </div>
+                      
+                    </div> -->
+
+                  <!-- <div class="editor-container">
+                    <label for="contentdetails">Page Content</label>
+                    <textarea id="summernote" [ngxSummernote]="config"
+                    [(ngModel)]="addFormdata.contentdetails"></textarea>  -->
+
+                   
+
+                    <!-- <textarea id="summernote" name="editordata" [(ngModel)]="addFormdata.contentdetails" formControlName="contentdetails"></textarea> -->
+                    <!-- <quill-editor [(ngModel)]="addFormdata.contentdetails" formControlName="contentdetails"> </quill-editor> -->
+                    <!-- <div id="ngxSummernote" #ngxSummernote></div> -->
+                  <!-- </div> -->
+
+                  <div class="editor-container mt-2">
+                    <label for="contentdetails">Page Content</label>
+
+                    <textarea id="summernote" [ngxSummernote]="config" formControlName="contentdetails" 
+                    [(ngModel)]="addFormdata.contentdetails"></textarea> 
+                    
+                  <!-- <div [froalaEditor]="options" [(ngModel)]="addFormdata.contentdetails" formControlName="contentdetails" id="contentdetails"></div> -->
+
+                    </div>
+
+                    <!-- <div class="viewcode p-1">
+                    <i class="fa fa-code btn btn-danger" aria-hidden="true" (click)="viewSourceCodeofmaincontent()"></i>
+                    <div class="container-fluid mt-3" *ngIf="displaySourceCodeofmaincontent">
+                        <div class="row">
+                          <div class="col-12">
+                            <label for="textareaContent2" class="form-label">Source Code</label>
+                            <textarea type="text"  id="textareaContent2" class="form-control" rows="5" [(ngModel)]="addFormdata.contentdetails" [ngModelOptions]=" {standalone: true}"  (keydown)="NoSpaceallowedatstart($event)"></textarea>
+                          </div>
+                        </div>
+                      </div>
+                      
+                    </div> -->
+
+
+        <!-- Spacer div to push submit button down -->
+        <!-- <div class="flex-grow-1"></div> -->
+        <button type="submit" class="btn btn-primary btn-block mt-4">Submit</button>
+    </form>
+</div>

@@ -1,0 +1,23 @@
+
+<app-spinner [isLoading]="isLoading"></app-spinner>
+
+  <div class="feature">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="heading justify-content-center">
+          <h2>Client Slider</h2>
+          <h6>Driving Success and Innovation Through Technology.</h6>
+          <div class="separator"></div>
+        </div>
+        <div class="slider">
+          <div class="slide-track">
+            <div class="slide" *ngFor="let image of images">
+              <img [src]="image" height="100" width="250" alt="" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+

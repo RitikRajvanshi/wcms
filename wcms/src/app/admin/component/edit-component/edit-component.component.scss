@@ -1,0 +1,8 @@
+.is-invalid {
+    border: 1px solid red;  /* Red border for invalid fields */
+  }
+  
+  .invalid-feedback {
+    color: red;  /* Display error messages in red */
+    font-style: italic;
+  }

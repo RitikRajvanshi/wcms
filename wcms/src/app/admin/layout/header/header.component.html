@@ -1,0 +1,99 @@
+<mat-toolbar mat-elevation-z4 top-header color="primary">
+    <button (click)="menuToggled.emit(true)" mat-icon-button>
+      <mat-icon style="font-size: 32px;">menu</mat-icon>
+    </button>
+    <span class="title" [routerLink]="[]"> WCMS</span>
+    <span class="spacer"></span>
+
+
+    <button mat-icon-button id="theme-selector" [mat-menu-trigger-for]="themeMenu"
+    matTooltip="Select a theme!"
+    tabindex="-1">
+    <mat-icon class="auto-flip mr-3">format_color_fill</mat-icon>
+    </button>
+
+    <mat-menu #themeMenu="matMenu">
+    
+    
+      <div class="py-3 px-3">
+        <div>
+          <h6 class="theme-title text-muted">Material Themes</h6>
+          <div class="colors">
+            <div class="color" style="background-color: rgb(228, 223, 223);" (click)="toggleTheme('grey',' #757575'); ">
+              <mat-icon class="active-icon" *ngIf="themeService.themeSignal() === 'grey'">check</mat-icon>
+            </div>
+    
+            <div class="color" style="background-color: rgb(35, 35, 36);" (click)="toggleTheme('black', '#dddddd')">
+              <mat-icon class="active-icon icons-light-color"
+                *ngIf="themeService.themeSignal() === 'black'">check</mat-icon>
+            </div>
+    
+    
+          </div>
+        </div>
+    
+        <mat-divider class="my-4"></mat-divider>
+        <div>
+          <h6 class="theme-title text-muted">Other Themes</h6>
+          <div class="colors multi-theme">
+            <div class="color" style="background-color:#f44336;" (click)="toggleTheme('red', '#f44336')">
+              <mat-icon class="active-icon" *ngIf="themeService.themeSignal() === 'red'">check</mat-icon>
+            </div>
+    
+            <div class="color" style="background-color:#e91e63" (click)="toggleTheme('pink','#e91e63')">
+              <mat-icon class="active-icon" *ngIf="themeService.themeSignal() === 'pink'">check</mat-icon>
+            </div>
+            <div class="color" style="background-color:#9c27b0" (click)="toggleTheme('purple','#9c27b0')">
+              <mat-icon class="active-icon" *ngIf="themeService.themeSignal() === 'purple'">check</mat-icon>
+            </div>
+            <div class="color" style="background-color: #673ab7" (click)="toggleTheme('deep-purple', '#673ab7')">
+              <mat-icon class="active-icon" *ngIf="themeService.themeSignal() === 'deep-purple'">check</mat-icon>
+            </div>
+            <div class="color" style="background-color: #b07a27;" (click)="toggleTheme('brown', '#b07a27')">
+              <mat-icon class="active-icon" *ngIf="themeService.themeSignal() === 'brown'">check</mat-icon>
+            </div>
+            <div class="color" style="background-color: #0b940a;" (click)="toggleTheme('green', '#0b940a')">
+              <mat-icon class="active-icon" *ngIf="themeService.themeSignal() === 'green'">check</mat-icon>
+            </div>
+            <div class="color" style="background-color: #09898d;" (click)="toggleTheme('teal', '#09898d')">
+              <mat-icon class="active-icon" *ngIf="themeService.themeSignal() === 'teal'">check</mat-icon>
+            </div>
+            <div class="color" style="background-color: #1509bf;" (click)="toggleTheme('blue', '#1509bf')">
+              <mat-icon class="active-icon" *ngIf="themeService.themeSignal() === 'blue'">check</mat-icon>
+    
+            </div>
+            <div class="color" style="background-color: #bdbf09;" (click)="toggleTheme('yellow', '#bdbf09')">
+              <mat-icon class="active-icon" *ngIf="themeService.themeSignal() === 'yellow'">check</mat-icon>
+            </div>
+
+            
+    
+    
+          </div>
+        </div>
+
+        <!-- <mat-divider class="my-4"></mat-divider>
+       
+        <div class="color py-3 px-3" >
+          <h6 class="theme-title text-muted">Custom Themes</h6>
+          <input type="color" [(ngModel)]="customColor" (change)="onCustomColorChange()" #colorInput class="color-picker" (click)="onColorPickerClick($event)" [style.background-color]="customColor" >
+   
+        </div> -->
+      </div>
+    
+    
+    </mat-menu>
+
+
+
+    
+    <span class="welcome-text">Hello {{ user }}</span>
+    <button mat-icon-button [matMenuTriggerFor]="menu">
+      <mat-icon>person_pin</mat-icon>
+    </button>
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item (click)="signout()">
+        <span>Logout</span>
+      </button>
+    </mat-menu>
+  </mat-toolbar>

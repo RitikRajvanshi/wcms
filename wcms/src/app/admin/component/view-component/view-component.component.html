@@ -1,0 +1,92 @@
+<div class="feature-header justify-content-between align-items-center">
+    <div class="start">
+      <div class="page-title">
+        <mat-icon>search</mat-icon>
+      <h2>View Component Details</h2>
+    </div>
+  </div>
+
+  <div class="w-25">
+    <select  class="form-control" (change)="selectComponenent($event)" [(ngModel)]="itemIdobj.component_id" >
+        <option value="null" selected hidden disabled>Select Component</option>
+          <option [value]="items.component_id"   *ngFor="let items of components" >{{items.component_name}}</option>
+      </select>
+   
+  </div>
+
+  <div>
+    <a  class="w-100"  mat-raised-button color="primary"  (click)="goToAdd()"><mat-icon >add</mat-icon>  Add Component Details</a>
+  </div>
+  </div>
+
+
+
+  <div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <button class="me-2"  mat-raised-button [disabled]="!checked || !disableactivebutton" (click)="goToedit()"><mat-icon color="primary" > edit </mat-icon> Edit</button>
+            <button class="me-2"  mat-raised-button [disabled]="!checked || disableactivebutton" (click)="toggleactivationmenu(true)"><mat-icon color="primary" > check </mat-icon> Activate</button>
+            <button class="me-2"  mat-raised-button  [disabled]="!checked || !disableactivebutton" (click)="toggleactivationmenu(false)"><mat-icon color="primary"> close </mat-icon> Deactivate</button>
+            <button class="me-2"  mat-raised-button  [disabled]="!checked || !disableactivebutton" (click)="componentmoveup()"><mat-icon color="primary"> arrow_upward </mat-icon> Moveup</button>
+            <button class="me-2"  mat-raised-button  [disabled]="!checked || !disableactivebutton" (click)="componentmovedown()"><mat-icon color="primary"> arrow_downward </mat-icon> Movedown</button>
+            <button class="me-2"  mat-raised-button  [disabled]="!checked || !disableactivebutton" (click)="deleteComponentdetails()"><mat-icon color="primary"> delete </mat-icon> Delete</button>
+        </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="bg-white shadow-sm p-3 mat-table-container">
+          <table  #exceltbl mat-table [dataSource]="dataSource" class="custom-mat-table" >
+              <ng-container matColumnDef="select">
+                <th mat-header-cell *matHeaderCellDef class="custom-header-cell">Select</th>
+                <td mat-cell *matCellDef="let element; let i = index">
+                  <input type="checkbox" [checked]="isSelected(element?.item_id)" (click)="selectmenu(element)">
+                  </td>
+              </ng-container>
+              <ng-container matColumnDef="image">
+                <th mat-header-cell *matHeaderCellDef  class="custom-header-cell"> Image </th>
+                
+                <td mat-cell *matCellDef="let element">  <img [src]="element.image"  *ngIf="element.image; else fallback"  class="img-thumbnail thumbnail-image" alt="'No Image"/>
+
+                  <ng-template #fallback>
+                    <img src="../../../../assets/images/noimage.jpg" alt="Fallback Logo" class="img-thumbnail thumbnail-image" />
+                  </ng-template>
+
+              </ng-container>
+
+              <ng-container matColumnDef="title">
+                <th mat-header-cell *matHeaderCellDef  class="custom-header-cell"> Title </th>
+                <td mat-cell *matCellDef="let element"> 
+                 {{element.title}}
+                 </td>
+              </ng-container>
+
+              <ng-container matColumnDef="createdon">
+                <th mat-header-cell *matHeaderCellDef  class="custom-header-cell"> Created On </th>
+                <td mat-cell *matCellDef="let element"> 
+                  {{element.creation_date? (element.creation_date| date:'MM-dd-YYYY'):'NA'}}
+                 </td>
+              </ng-container>
+
+              <ng-container matColumnDef="updatedon">
+                <th mat-header-cell *matHeaderCellDef  class="custom-header-cell"> Updated On </th>
+                <td mat-cell *matCellDef="let element"> 
+                  {{element.creation_date? (element.creation_date| date:'MM-dd-YYYY'):'Not Updated'}}
+                 </td>
+              </ng-container>
+
+              <ng-container matColumnDef="isactive">
+                <th mat-header-cell *matHeaderCellDef  class="custom-header-cell"> Is Active? </th>
+                <td mat-cell *matCellDef="let element"> {{element.isactive==true?'Yes':'No'}}</td>
+              </ng-container>
+              
+
+            <!-- Add your column definitions to the table -->
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;" [ngStyle]="{'color': row.isactive === false ? 'red' : ''}"></tr>
+              </table>
+             <!-- Add pagination and sorting controls -->
+              <mat-paginator #myPaginator [length]="totalItems" [pageSize]="10" [pageSizeOptions]="[10, 50, 100]" showFirstLastButtons></mat-paginator>
+          </div>
+      </div>
+    </div>
+  </div>
